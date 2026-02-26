@@ -1,0 +1,2792 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>العاصمة الجديدة </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f0f4fa;
+            --text-primary: #1a2a4a;
+            --text-secondary: #4a6080;
+            --accent-1: #1a3a6b;
+            --accent-2: #c9a227;
+            --border: #c9d8ee;
+            --shadow: rgba(26,58,107,0.15);
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0d1f3c 0%, #1a3a6b 50%, #c9a227 100%);
+            color: var(--text-primary);
+            line-height: 1.8;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            animation: backgroundMove 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes backgroundMove {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(20px, 20px) scale(1.05); }
+        }
+
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0d1f3c 0%, #1a3a6b 50%, #c9a227 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: fadeOutLoading 2s ease-out 1s forwards;
+        }
+
+        @keyframes fadeOutLoading {
+            to { opacity: 0; visibility: hidden; }
+        }
+
+        .loading-spinner {
+            width: 80px;
+            height: 80px;
+            border: 8px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .particle {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: floatParticle 15s infinite;
+            z-index: 0;
+            box-shadow: 0 0 10px rgba(255,255,255,0.8);
+        }
+
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(100px) rotate(360deg); opacity: 0; }
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #c9a227 0%, #f0c94a 100%);
+            color: white;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            animation: scrollButtonPulse 2s ease-in-out infinite;
+            border: 3px solid white;
+            transition: all 0.4s;
+        }
+
+        .scroll-top.visible {
+            display: flex;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-8px) scale(1.15) rotate(360deg);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        @keyframes scrollButtonPulse {
+            0%, 100% { box-shadow: 0 8px 20px rgba(201, 162, 39, 0.5); }
+            50% { box-shadow: 0 8px 40px rgba(201, 162, 39, 0.9); }
+        }
+
+        .accessibility-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 15px;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(26, 58, 107, 0.2);
+            border-bottom: 3px solid #c9a227;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        .language-switch {
+            background: linear-gradient(135deg, #1a3a6b, #c9a227);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            font-size: 1em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(26, 58, 107, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .language-switch::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .language-switch:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .language-switch:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 8px 30px rgba(26, 58, 107, 0.6);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 80px auto 20px;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            background: var(--card-bg);
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow);
+            margin-bottom: 30px;
+            animation: bounceIn 1s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            animation: headerShine 3s infinite;
+        }
+
+        @keyframes headerShine {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        header h1 {
+            color: var(--accent-1);
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: flipIn 1.2s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+
+        header p {
+            color: var(--text-secondary);
+            font-size: 1.2em;
+            animation: fadeIn 1.5s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) translateY(-100px);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes flipIn {
+            0% {
+                opacity: 0;
+                transform: rotateX(-90deg);
+            }
+            100% {
+                opacity: 1;
+                transform: rotateX(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInCard {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes rotateIn {
+            from {
+                opacity: 0;
+                transform: rotate(-200deg) scale(0);
+            }
+            to {
+                opacity: 1;
+                transform: rotate(0) scale(1);
+            }
+        }
+
+        .content {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow);
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            color: var(--accent-1);
+            font-size: 2em;
+            margin: 30px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--accent-1);
+        }
+
+        h3 {
+            color: var(--accent-2);
+            font-size: 1.5em;
+            margin: 20px 0 10px 0;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+            color: var(--text-primary);
+        }
+
+        .intro {
+            background: linear-gradient(135deg, rgba(26, 58, 107, 0.08), rgba(201, 162, 39, 0.08));
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .project-card {
+            background: var(--bg-secondary);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-right: 5px solid var(--accent-1);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: slideInCard 0.6s ease-out forwards;
+        }
+
+        .project-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #95e1d3, #ffe66d);
+            border-radius: 10px 10px 0 0;
+        }
+
+        .project-card:hover {
+            transform: translateX(-15px) scale(1.03);
+            box-shadow: 0 20px 50px rgba(26, 58, 107, 0.4);
+            border-right-width: 8px;
+            background: linear-gradient(135deg, rgba(26, 58, 107, 0.05), rgba(201, 162, 39, 0.05));
+        }
+
+        .project-card:nth-child(1) { animation-delay: 0.1s; }
+        .project-card:nth-child(2) { animation-delay: 0.2s; }
+        .project-card:nth-child(3) { animation-delay: 0.3s; }
+        .project-card:nth-child(4) { animation-delay: 0.4s; }
+        .project-card:nth-child(5) { animation-delay: 0.5s; }
+        .project-card:nth-child(6) { animation-delay: 0.6s; }
+        .project-card:nth-child(7) { animation-delay: 0.7s; }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 20px 0;
+        }
+
+        .feature-box {
+            background: linear-gradient(135deg, #1a3a6b 0%, #0d1f3c 100%);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            animation: rotateIn 0.8s ease-out forwards;
+        }
+
+        .feature-box:nth-child(1) { animation-delay: 0.1s; }
+        .feature-box:nth-child(2) { animation-delay: 0.2s; }
+        .feature-box:nth-child(3) { animation-delay: 0.3s; }
+        .feature-box:nth-child(4) { animation-delay: 0.4s; }
+        .feature-box:nth-child(5) { animation-delay: 0.5s; }
+        .feature-box:nth-child(6) { animation-delay: 0.6s; }
+        .feature-box:nth-child(7) { animation-delay: 0.7s; }
+
+        .feature-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s;
+        }
+
+        .feature-box:hover::before {
+            animation: headerShine 1.5s infinite;
+        }
+
+        .feature-box::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .feature-box:hover::after {
+            width: 400px;
+            height: 400px;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-15px) scale(1.08) rotate(2deg);
+            box-shadow: 0 25px 50px rgba(26, 58, 107, 0.5);
+        }
+
+        .feature-box h3 {
+            color: white;
+            font-size: 1.4em;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-box p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1em;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.8);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            margin: 50px auto;
+            padding: 0;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 900px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            animation: modalZoomIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes modalZoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5) rotate(-10deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0);
+            }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #1a3a6b, #c9a227);
+            color: white;
+            padding: 25px;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: headerShine 3s infinite;
+        }
+
+        .modal-header h2 {
+            color: white;
+            margin: 0;
+            border: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .close {
+            color: white;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            z-index: 1;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+        }
+
+        .close:hover {
+            transform: rotate(90deg) scale(1.2);
+            background: rgba(255,255,255,0.3);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            margin: 20px 0;
+            background: #000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .video-container iframe, .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .info-section {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-right: 5px solid var(--accent-1);
+            transition: all 0.3s;
+            animation: slideInCard 0.5s ease-out;
+        }
+
+        .info-section:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 5px 15px rgba(26, 58, 107, 0.15);
+        }
+
+        .info-section h3 {
+            color: var(--accent-1);
+            margin-bottom: 15px;
+        }
+
+        .info-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-section li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-primary);
+            transition: all 0.3s;
+        }
+
+        .info-section li:hover {
+            padding-right: 10px;
+            color: var(--accent-1);
+        }
+
+        .info-section li:last-child {
+            border-bottom: none;
+        }
+
+        .info-section li::before {
+            content: "✓ ";
+            color: var(--accent-1);
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .distance-calculator {
+            background: linear-gradient(135deg, rgba(26, 58, 107, 0.08), rgba(201, 162, 39, 0.08));
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .calc-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .calc-header p {
+            font-size: 1.1em;
+            color: var(--accent-1);
+            font-weight: bold;
+        }
+
+        .input-group {
+            margin: 20px 0;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: var(--text-primary);
+            font-size: 1.1em;
+        }
+
+        .input-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--accent-1);
+            border-radius: 10px;
+            font-size: 1em;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.4s;
+        }
+
+        .input-group select:focus {
+            outline: none;
+            border-color: var(--accent-2);
+            box-shadow: 0 0 20px rgba(26, 58, 107, 0.4);
+            transform: scale(1.02);
+        }
+
+        .calc-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #1a3a6b, #c9a227);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calc-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .calc-btn:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .calc-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(26, 58, 107, 0.6);
+        }
+
+        .result-box {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 25px;
+            border-right: 5px solid var(--accent-1);
+            animation: bounceIn 0.8s ease-out;
+        }
+
+        .result-box h3 {
+            color: var(--accent-1);
+            margin-bottom: 15px;
+        }
+
+        .result-item {
+            padding: 12px;
+            margin: 10px 0;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            border-right: 3px solid var(--accent-2);
+            color: var(--text-primary);
+            animation: slideInCard 0.5s ease-out;
+            transition: all 0.3s;
+        }
+
+        .result-item:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 5px 15px rgba(26, 58, 107, 0.2);
+        }
+
+        .result-item strong {
+            color: var(--accent-1);
+        }
+
+        .chatbot-toggle {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1a3a6b, #c9a227);
+            color: white;
+            border: none;
+            font-size: 1.8em;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(26, 58, 107, 0.4);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 999;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 8px 25px rgba(26, 58, 107, 0.4);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 8px 35px rgba(201, 162, 39, 0.8), 0 0 0 15px rgba(26, 58, 107, 0.1), 0 0 0 30px rgba(26, 58, 107, 0.05);
+                transform: scale(1.1);
+            }
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.2) rotate(15deg);
+            box-shadow: 0 15px 45px rgba(26, 58, 107, 0.7);
+            animation: none;
+        }
+
+        .chatbot-window {
+            position: fixed;
+            bottom: 100px;
+            left: 30px;
+            width: 350px;
+            height: 500px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px var(--shadow);
+            display: none;
+            flex-direction: column;
+            z-index: 998;
+            overflow: hidden;
+            animation: bounceIn 0.6s ease-out;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #1a3a6b, #c9a227);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header h3 {
+            color: white;
+            margin: 0;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: var(--bg-secondary);
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 12px 15px;
+            border-radius: 15px;
+            max-width: 80%;
+            animation: slideInCard 0.4s ease-out;
+        }
+
+        .message.bot {
+            background: #1a3a6b;
+            color: white;
+            margin-left: 0;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.user {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            margin-right: 0;
+            margin-left: auto;
+            border-bottom-left-radius: 5px;
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 15px;
+            background: var(--card-bg);
+            border-top: 1px solid var(--border);
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 25px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+
+        .chatbot-input input:focus {
+            outline: none;
+            border-color: var(--accent-1);
+            box-shadow: 0 0 15px rgba(26, 58, 107, 0.3);
+        }
+
+        .chatbot-input button {
+            margin-right: 10px;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #1a3a6b, #c9a227);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .chatbot-input button:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 5px 15px rgba(26, 58, 107, 0.4);
+        }
+
+        footer {
+            background: var(--card-bg);
+            padding: 20px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow);
+            color: var(--text-secondary);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            position: absolute;
+            animation: confetti-fall 3s linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ===== قسم الأخبار ===== */
+        .news-section {
+            margin-bottom: 40px;
+        }
+
+        .news-source-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #4285F4, #34A853, #FBBC05, #EA4335);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(66,133,244,0.4);
+            animation: pulse 2s infinite;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .news-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(26,58,107,0.12);
+            border: 1px solid var(--border);
+            transition: all 0.35s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .news-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #1a3a6b, #c9a227);
+        }
+
+        .news-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 45px rgba(26,58,107,0.25);
+            border-color: var(--accent-2);
+        }
+
+        .news-card-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #1a3a6b, #c9a227);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5em;
+            flex-shrink: 0;
+        }
+
+        .news-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .news-card-body {
+            padding: 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .news-card-cat {
+            font-size: 0.75em;
+            font-weight: bold;
+            color: var(--accent-2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .news-card-title {
+            font-size: 1em;
+            font-weight: bold;
+            color: var(--text-primary);
+            line-height: 1.5;
+            flex: 1;
+        }
+
+        .news-card-desc {
+            font-size: 0.85em;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .news-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 16px;
+            border-top: 1px solid var(--border);
+            background: var(--bg-secondary);
+            font-size: 0.8em;
+            color: var(--text-secondary);
+        }
+
+        .news-card-link {
+            color: var(--accent-1);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            .news-card-img {
+                height: 150px;
+            }
+        }
+
+        /* ===== معرض الصور ===== */
+        .gallery-section { margin-bottom: 40px; }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .gallery-card {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(26,58,107,0.15);
+            border: 2px solid var(--border);
+            transition: all 0.35s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            text-decoration: none;
+            display: block;
+            background: linear-gradient(135deg, #1a3a6b, #0d1f3c);
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 20px 45px rgba(26,58,107,0.35);
+            border-color: var(--accent-2);
+            z-index: 2;
+        }
+
+        .gallery-card-emoji {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            background: linear-gradient(135deg, #1a3a6b 0%, #0d1f3c 60%, #c9a227 100%);
+        }
+
+        .gallery-card-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(13,31,60,0.92));
+            padding: 30px 12px 12px;
+            transition: all 0.3s;
+        }
+
+        .gallery-card-title {
+            color: white;
+            font-size: 0.85em;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .gallery-card-icon {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(201,162,39,0.9);
+            color: white;
+            border-radius: 20px;
+            padding: 3px 10px;
+            font-size: 0.7em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .gallery-card:hover .gallery-card-overlay {
+            background: linear-gradient(transparent, rgba(201,162,39,0.85));
+        }
+
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .gallery-card-emoji { font-size: 3em; }
+        }
+
+        @media (max-width: 400px) {
+            .gallery-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ===== دليل الحياة اليومية ===== */
+        .daily-guide-section { margin-bottom: 40px; }
+
+        .tabs-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 140px;
+            padding: 14px 10px;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--accent-1);
+            color: var(--accent-1);
+            transform: translateY(-3px);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #1a3a6b, #c9a227);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 8px 20px rgba(26,58,107,0.3);
+            transform: translateY(-4px);
+        }
+
+        .tab-panel { display: none; animation: fadeInUp 0.4s ease-out; }
+        .tab-panel.active { display: block; }
+
+        .guide-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .guide-item {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border-right: 5px solid var(--accent-1);
+            padding: 18px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .guide-item::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #1a3a6b, #c9a227);
+            border-radius: 12px 12px 0 0;
+        }
+
+        .guide-item:hover {
+            transform: translateX(-6px);
+            box-shadow: 0 8px 25px rgba(26,58,107,0.18);
+            background: linear-gradient(135deg, rgba(26,58,107,0.05), rgba(201,162,39,0.05));
+        }
+
+        .guide-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .guide-item-name {
+            font-size: 1.05em;
+            font-weight: bold;
+            color: var(--accent-1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .guide-item-badge {
+            font-size: 0.75em;
+            background: var(--accent-2);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .guide-item-toggle {
+            color: var(--accent-2);
+            font-size: 1.1em;
+            transition: transform 0.3s;
+            flex-shrink: 0;
+        }
+
+        .guide-item.open .guide-item-toggle {
+            transform: rotate(180deg);
+        }
+
+        .guide-item-details {
+            display: none;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        .guide-item.open .guide-item-details { display: block; }
+
+        .guide-item-desc {
+            color: var(--text-secondary);
+            font-size: 0.92em;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .guide-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 8px;
+        }
+
+        .guide-tag {
+            background: rgba(26,58,107,0.08);
+            color: var(--accent-1);
+            border: 1px solid rgba(26,58,107,0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.78em;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .tabs-bar { gap: 8px; }
+            .tab-btn { min-width: 100px; font-size: 0.85em; padding: 11px 8px; }
+            .guide-item { padding: 14px 15px; }
+        }
+
+        /* ===== خريطة تفاعلية ===== */
+        .map-section {
+            margin-bottom: 40px;
+        }
+
+        .map-wrapper {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(26,58,107,0.25);
+            border: 3px solid var(--accent-2);
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+            display: block;
+        }
+
+        .map-pins {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .map-pin-btn {
+            background: var(--bg-secondary);
+            border: 2px solid var(--accent-1);
+            border-radius: 10px;
+            padding: 12px 10px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: bold;
+            color: var(--accent-1);
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+            font-family: inherit;
+        }
+
+        .map-pin-btn:hover, .map-pin-btn.active {
+            background: linear-gradient(135deg, #1a3a6b, #c9a227);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 8px 20px rgba(26,58,107,0.35);
+        }
+
+        /* ===== تحسينات الموبايل الشاملة ===== */
+        @media (max-width: 768px) {
+            .accessibility-bar {
+                padding: 8px 12px;
+            }
+
+            .language-switch {
+                padding: 8px 16px;
+                font-size: 0.9em;
+            }
+
+            .container {
+                margin-top: 70px;
+                padding: 12px;
+            }
+
+            header {
+                padding: 25px 15px;
+            }
+
+            header h1 {
+                font-size: 1.6em;
+            }
+
+            header p {
+                font-size: 1em;
+            }
+
+            .content {
+                padding: 15px;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+
+            h3 {
+                font-size: 1.2em;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .feature-box {
+                min-height: 130px;
+                padding: 20px 15px;
+            }
+
+            .project-card {
+                padding: 15px;
+                margin: 10px 0;
+            }
+
+            .project-card:hover {
+                transform: translateY(-4px) scale(1.01);
+            }
+
+            .chatbot-window {
+                width: calc(100% - 20px);
+                left: 10px;
+                bottom: 90px;
+                height: 420px;
+            }
+
+            .chatbot-toggle {
+                bottom: 20px;
+                left: 20px;
+                width: 52px;
+                height: 52px;
+                font-size: 1.5em;
+            }
+
+            .scroll-top {
+                bottom: 20px;
+                right: 20px;
+                width: 48px;
+                height: 48px;
+                font-size: 1.4em;
+            }
+
+            .modal-content {
+                margin: 20px auto;
+                width: 95%;
+                max-height: 90vh;
+            }
+
+            .modal-body {
+                padding: 15px;
+            }
+
+            .modal-header {
+                padding: 15px;
+            }
+
+            .modal-header h2 {
+                font-size: 1.2em;
+            }
+
+            .distance-calculator {
+                padding: 15px;
+            }
+
+            .calc-btn {
+                font-size: 1em;
+                padding: 14px;
+            }
+
+            .map-wrapper iframe {
+                height: 300px;
+            }
+
+            .map-pins {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+
+            .map-pin-btn {
+                font-size: 0.8em;
+                padding: 10px 8px;
+            }
+
+            .info-details h3 {
+                font-size: 1.1em;
+            }
+
+            footer {
+                padding: 15px;
+                font-size: 0.9em;
+            }
+        }
+
+        @media (max-width: 400px) {
+            header h1 {
+                font-size: 1.3em;
+            }
+
+            .map-pins {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-screen">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <div id="particles"></div>
+
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <div class="accessibility-bar">
+        <button class="language-switch" onclick="toggleLanguage()">
+            <i class="fas fa-language"></i> <span id="langText">English</span>
+        </button>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 data-lang="ar">🏛️ العاصمة الجديدة</h1>
+            <h1 data-lang="en" style="display:none;">🏛️ New Capital of Egypt</h1>
+            <p data-lang="ar">مستقبل مصر الحديث</p>
+            <p data-lang="en" style="display:none;">Egypt's Modern Future</p>
+        </header>
+
+        <div class="content">
+            <div class="intro">
+                <h2 data-lang="ar">مقدمة</h2>
+                <h2 data-lang="en" style="display:none;">Introduction</h2>
+                <p data-lang="ar">العاصمة الجديدة هي مدينة حديثة تقع شرق القاهرة. تم إنشاؤها لتكون العاصمة المستقبلية لجمهورية مصر العربية. تهدف إلى تقليل الزحام والتكدس في القاهرة الكبرى وتحسين جودة الحياة للمواطنين.</p>
+                <p data-lang="en" style="display:none;">The New Administrative Capital is a modern city located east of Cairo, created to be the future capital of Egypt. It aims to reduce congestion in Greater Cairo and improve quality of life for citizens.</p>
+            </div>
+
+            <div class="section">
+                <h2 data-lang="ar">📊 أهمية العاصمة الجديدة</h2>
+                <h2 data-lang="en" style="display:none;">📊 Importance of the New Capital</h2>
+
+                <div class="features">
+                    <div class="feature-box">
+                        <h3 data-lang="ar">تخفيف الازدحام</h3>
+                        <h3 data-lang="en" style="display:none;">Reduce Congestion</h3>
+                        <p data-lang="ar">تخفيف الازدحام السكاني والمروري في القاهرة</p>
+                        <p data-lang="en" style="display:none;">Reduce population and traffic congestion in Cairo</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3 data-lang="ar">مركز إداري حديث</h3>
+                        <h3 data-lang="en" style="display:none;">Modern Administrative Center</h3>
+                        <p data-lang="ar">إنشاء مركز إداري وحكومي حديث يضم الوزارات ومؤسسات الدولة</p>
+                        <p data-lang="en" style="display:none;">Modern administrative center housing ministries and state institutions</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3 data-lang="ar">جذب الاستثمارات</h3>
+                        <h3 data-lang="en" style="display:none;">Attract Investment</h3>
+                        <p data-lang="ar">جذب الاستثمارات المحلية والأجنبية</p>
+                        <p data-lang="en" style="display:none;">Attract local and foreign investments</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3 data-lang="ar">فرص عمل جديدة</h3>
+                        <h3 data-lang="en" style="display:none;">New Job Opportunities</h3>
+                        <p data-lang="ar">توفير فرص عمل جديدة للشباب</p>
+                        <p data-lang="en" style="display:none;">Providing new job opportunities for youth</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3 data-lang="ar">خدمات متطورة</h3>
+                        <h3 data-lang="en" style="display:none;">Advanced Services</h3>
+                        <p data-lang="ar">تحسين مستوى الخدمات الحكومية باستخدام التكنولوجيا الحديثة</p>
+                        <p data-lang="en" style="display:none;">Improving government services using modern technology</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3 data-lang="ar">المساحات الخضراء</h3>
+                        <h3 data-lang="en" style="display:none;">Green Spaces</h3>
+                        <p data-lang="ar">زيادة المساحات الخضراء والحفاظ على البيئة</p>
+                        <p data-lang="en" style="display:none;">Increasing green spaces and preserving environment</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3 data-lang="ar">مدينة ذكية</h3>
+                        <h3 data-lang="en" style="display:none;">Smart City</h3>
+                        <p data-lang="ar">إنشاء مدينة ذكية تعتمد على أنظمة حديثة في الإدارة والنقل والخدمات</p>
+                        <p data-lang="en" style="display:none;">Creating a smart city with modern management, transportation and services</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== قسم المعلومات التفصيلية ===== -->
+            <div data-lang="ar">
+                <h3>1. التعريف بالمشروع (رؤية 2030)</h3>
+                <p><strong>الموقع الاستراتيجي:</strong> تقع شرق القاهرة، قرب السويس والعين السخنة.</p>
+                <p><strong>الأهداف:</strong> تهدف فكرة المدينة إلى تنفيذ مدينة ذكية ومستدامة، وتقليل الازدحام في القاهرة التقليدية.</p>
+                <p><strong>أرقام وحقائق:</strong> المساحة الكلية (حوالي 170 ألف فدان)، وعدد السكان المستهدف (6.5 مليون نسمة عند الاكتمال).</p>
+
+                <h3>2. المعالم الأيقونية</h3>
+                <p>هذه الأماكن هي التي تجذب الزوار:</p>
+                <p><strong>البرج الأيقوني:</strong> أطول برج في أفريقيا (385 متر).</p>
+                <p><strong>النهر الأخضر:</strong> أطول سلسلة حدائق في العالم تربط أحياء المدينة.</p>
+                <p><strong>مسجد الفتاح العليم وكاتدرائية ميلاد المسيح:</strong> كأكبر دور عبادة في المنطقة.</p>
+                <p><strong>مدينة الفنون والثقافة:</strong> وتضم دار الأوبرا الجديدة ومتحف عواصم مصر.</p>
+
+                <h3>3. الأحياء والمناطق الرئيسية</h3>
+                <p>الموقع ينقسم إلى:</p>
+                <p><strong>الحي الحكومي:</strong> مقر الوزارات، البرلمان، ومجلس الوزراء.</p>
+                <p><strong>حي المال والأعمال:</strong> منطقة الأبراج والبورصة والبنوك.</p>
+                <p><strong>الأحياء السكنية (R3, R5, R7, R8):</strong> الوحدات والخدمات في كل حي.</p>
+                <p><strong>منطقة الداون تاون:</strong> منطقة التسوق والترفيه المركزية.</p>
+
+                <h3>4. النقل والوصول</h3>
+                <p><strong>المونوريل</strong></p>
+                <p><strong>القطار الكهربائي الخفيف (LRT)</strong></p>
+                <p><strong>مطار العاصمة الدولي</strong></p>
+
+                <h3>5. الاستثمار والعقارات</h3>
+                <p><strong>دليل الكمبوندات:</strong> أهم المشروعات السكنية (مثل المقصد، البوسكو، سيليا).</p>
+            </div>
+
+            <div data-lang="en" style="display:none;">
+                <h3>1. Project Overview (Vision 2030)</h3>
+                <p><strong>Strategic Location:</strong> East of Cairo, near Suez and Ain Sokhna.</p>
+                <p><strong>Goals:</strong> Smart, sustainable city concept aimed at reducing congestion in traditional Cairo.</p>
+                <p><strong>Facts & Figures:</strong> Total area (~170,000 acres), target population (6.5 million residents at completion).</p>
+
+                <h3>2. Iconic Landmarks</h3>
+                <p>These are the places that attract visitors:</p>
+                <p><strong>The Iconic Tower:</strong> Tallest tower in Africa (385 meters).</p>
+                <p><strong>The Green River:</strong> World's longest chain of parks connecting city districts.</p>
+                <p><strong>Al-Fattah Al-Aleem Mosque & Nativity of Christ Cathedral:</strong> Among the largest houses of worship in the region.</p>
+                <p><strong>Culture & Arts City:</strong> Home to the new Opera House and Egypt Capitals Museum.</p>
+
+                <h3>3. Main Districts & Areas</h3>
+                <p>The city is divided into:</p>
+                <p><strong>Government District:</strong> Ministries, Parliament, and Cabinet headquarters.</p>
+                <p><strong>Central Business District:</strong> Towers, stock exchange, and banks.</p>
+                <p><strong>Residential Districts (R3, R5, R7, R8):</strong> Unit types and services in each district.</p>
+                <p><strong>Downtown Area:</strong> Central shopping and entertainment zone.</p>
+
+                <h3>4. Transportation & Access</h3>
+                <p><strong>Monorail</strong></p>
+                <p><strong>Light Rail Transit (LRT)</strong></p>
+                <p><strong>New Capital International Airport</strong></p>
+
+                <h3>5. Investment & Real Estate</h3>
+                <p><strong>Compounds Guide:</strong> Key residential projects (Al-Maqsad, Bosco, Celia).</p>
+            </div>
+            <!-- ===== نهاية قسم المعلومات التفصيلية ===== -->
+
+            <div class="section">
+                <h2 data-lang="ar">🏗️ أهم المشروعات</h2>
+                <h2 data-lang="en" style="display:none;">🏗️ Major Projects</h2>
+
+                <div class="project-card" onclick="openModal('modal1')">
+                    <h3 data-lang="ar">🏢 الحي الحكومي</h3>
+                    <h3 data-lang="en" style="display:none;">🏢 Government District</h3>
+                    <p data-lang="ar">يضم مباني الوزارات ورئاسة مجلس الوزراء ومجلس النواب. يمثل قلب الإدارة الحكومية في مصر.</p>
+                    <p data-lang="en" style="display:none;">Houses ministry buildings, cabinet, and parliament. The heart of Egypt's government administration.</p>
+                    <p style="color: var(--accent-1); font-weight: bold; margin-top: 10px;" data-lang="ar">👆 اضغط لمزيد من التفاصيل</p>
+                    <p style="color: var(--accent-1); font-weight: bold; margin-top: 10px; display:none;" data-lang="en">👆 Click for more details</p>
+                </div>
+
+                <div class="project-card" onclick="openModal('modal2')">
+                    <h3 data-lang="ar">🌆 البرج الأيقوني</h3>
+                    <h3 data-lang="en" style="display:none;">🌆 Iconic Tower</h3>
+                    <p data-lang="ar">يعد من أطول الأبراج في قارة أفريقيا. يضم البرج مكاتب إدارية وشقق فندقية.</p>
+                    <p data-lang="en" style="display:none;">One of Africa's tallest towers. Houses administrative offices and hotel apartments.</p>
+                    <p style="color: var(--accent-1); font-weight: bold; margin-top: 10px;" data-lang="ar">👆 اضغط لمزيد من التفاصيل</p>
+                    <p style="color: var(--accent-1); font-weight: bold; margin-top: 10px; display:none;" data-lang="en">👆 Click for more details</p>
+                </div>
+
+                <div class="project-card" onclick="openModal('modal3')">
+                    <h3 data-lang="ar">🌳 النهر الأخضر</h3>
+                    <h3 data-lang="en" style="display:none;">🌳 Green River</h3>
+                    <p data-lang="ar">يمثل أكبر منطقة خضراء ممتدة داخل مدينة. يستخدم للتنزه وممارسة الرياضة.</p>
+                    <p data-lang="en" style="display:none;">Largest continuous green area in the city. Used for recreation and sports.</p>
+                    <p style="color: var(--accent-1); font-weight: bold; margin-top: 10px;" data-lang="ar">👆 اضغط لمزيد من التفاصيل</p>
+                    <p style="color: var(--accent-1); font-weight: bold; margin-top: 10px; display:none;" data-lang="en">👆 Click for more details</p>
+                </div>
+
+                <div class="project-card" onclick="openModal('modal4')">
+                    <h3 data-lang="ar">🕌 مسجد مصر</h3>
+                    <h3 data-lang="en" style="display:none;">🕌 Masjid Misr</h3>
+                    <p data-lang="ar">هو من أكبر المساجد في جمهورية مصر العربية. يضم مركزاً ثقافياً إسلامياً متميزاً.</p>
+                    <p data-lang="en" style="display:none;">One of Egypt's largest mosques. Houses a distinguished Islamic cultural center.</p>
+                    <p style="color: var(--accent-1); font-weight: bold; margin-top: 10px;" data-lang="ar">👆 اضغط لمزيد من التفاصيل</p>
+                    <p style="color: var(--accent-1); font-weight: bold; margin-top: 10px; display:none;" data-lang="en">👆 Click for more details</p>
+                </div>
+
+                <div class="project-card" onclick="openModal('modal6')">
+                    <h3 data-lang="ar">🎭 مدينة الثقافة والفنون</h3>
+                    <h3 data-lang="en" style="display:none;">🎭 Culture & Arts City</h3>
+                    <p data-lang="ar">تضم دار أوبرا ومسارح ومراكز ثقافية متنوعة.</p>
+                    <p data-lang="en" style="display:none;">Houses opera house, theaters and diverse cultural centers.</p>
+                    <p style="color: var(--accent-1); font-weight: bold; margin-top: 10px;" data-lang="ar">👆 اضغط لمزيد من التفاصيل</p>
+                    <p style="color: var(--accent-1); font-weight: bold; margin-top: 10px; display:none;" data-lang="en">👆 Click for more details</p>
+                </div>
+
+                <div class="project-card" onclick="openModal('modal7')">
+                    <h3 data-lang="ar">🛣️ شبكات الطرق والمواصلات</h3>
+                    <h3 data-lang="en" style="display:none;">🛣️ Roads & Transportation</h3>
+                    <p data-lang="ar">تشمل طرقاً ذكية ووسائل نقل حديثة. تربط المدينة بباقي محافظات مصر.</p>
+                    <p data-lang="en" style="display:none;">Smart roads and modern transportation connecting all governorates.</p>
+                    <p style="color: var(--accent-1); font-weight: bold; margin-top: 10px;" data-lang="ar">👆 اضغط لمزيد من التفاصيل</p>
+                    <p style="color: var(--accent-1); font-weight: bold; margin-top: 10px; display:none;" data-lang="en">👆 Click for more details</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 data-lang="ar">⭐ مميزات العاصمة الإدارية</h2>
+                <h2 data-lang="en" style="display:none;">⭐ Capital Features</h2>
+
+                <div class="project-card">
+                    <h3 data-lang="ar">🌍 مدينة صديقة للبيئة</h3>
+                    <h3 data-lang="en" style="display:none;">🌍 Eco-Friendly City</h3>
+                    <p data-lang="ar">مدينة نظيفة وصديقة للبيئة تحافظ على البيئة وتوفر بيئة نظيفة للسكان.</p>
+                    <p data-lang="en" style="display:none;">Clean and eco-friendly city preserving the environment.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3 data-lang="ar">🏙️ تصميم عمراني حديث</h3>
+                    <h3 data-lang="en" style="display:none;">🏙️ Modern Urban Design</h3>
+                    <p data-lang="ar">تصميم عمراني حديث ومنظم وفق أحدث المعايير العالمية.</p>
+                    <p data-lang="en" style="display:none;">Modern organized design according to international standards.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3 data-lang="ar">💡 التكنولوجيا والطاقة النظيفة</h3>
+                    <h3 data-lang="en" style="display:none;">💡 Technology & Clean Energy</h3>
+                    <p data-lang="ar">الاعتماد على التكنولوجيا الحديثة والطاقة النظيفة في جميع الخدمات.</p>
+                    <p data-lang="en" style="display:none;">Reliance on modern technology and clean energy in all services.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3 data-lang="ar">🏥 خدمات متطورة</h3>
+                    <h3 data-lang="en" style="display:none;">🏥 Advanced Services</h3>
+                    <p data-lang="ar">توفير خدمات تعليمية وصحية متطورة لجميع السكان.</p>
+                    <p data-lang="en" style="display:none;">Advanced educational and health services for all residents.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3 data-lang="ar">✨ تحسين مستوى المعيشة</h3>
+                    <h3 data-lang="en" style="display:none;">✨ Improved Living Standards</h3>
+                    <p data-lang="ar">تحسين مستوى المعيشة للمواطنين المصريين.</p>
+                    <p data-lang="en" style="display:none;">Improving living standards for Egyptian citizens.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 data-lang="ar">🗺️ احسب المسافة من محافظتك</h2>
+                <h2 data-lang="en" style="display:none;">🗺️ Calculate Distance from Your City</h2>
+                <div class="distance-calculator">
+                    <div class="input-group">
+                        <label data-lang="ar">اختر محافظتك:</label>
+                        <label data-lang="en" style="display:none;">Select Your Governorate:</label>
+                        <select id="governorate">
+                            <option value="">-- اختر / Select --</option>
+                            <option value="القاهرة">القاهرة / Cairo</option>
+                            <option value="الجيزة">الجيزة / Giza</option>
+                            <option value="الإسكندرية">الإسكندرية / Alexandria</option>
+                            <option value="الدقهلية">الدقهلية / Dakahlia</option>
+                            <option value="الشرقية">الشرقية / Sharqia</option>
+                            <option value="المنوفية">المنوفية / Monufia</option>
+                            <option value="القليوبية">القليوبية / Qalyubia</option>
+                            <option value="البحيرة">البحيرة / Beheira</option>
+                            <option value="الغربية">الغربية / Gharbia</option>
+                            <option value="بورسعيد">بورسعيد / Port Said</option>
+                            <option value="دمياط">دمياط / Damietta</option>
+                            <option value="الإسماعيلية">الإسماعيلية / Ismailia</option>
+                            <option value="السويس">السويس / Suez</option>
+                            <option value="كفر الشيخ">كفر الشيخ / Kafr El Sheikh</option>
+                            <option value="الفيوم">الفيوم / Fayoum</option>
+                            <option value="بني سويف">بني سويف / Beni Suef</option>
+                            <option value="المنيا">المنيا / Minya</option>
+                            <option value="أسيوط">أسيوط / Assiut</option>
+                            <option value="سوهاج">سوهاج / Sohag</option>
+                            <option value="قنا">قنا / Qena</option>
+                            <option value="أسوان">أسوان / Aswan</option>
+                            <option value="الأقصر">الأقصر / Luxor</option>
+                            <option value="البحر الأحمر">البحر الأحمر / Red Sea</option>
+                            <option value="الوادي الجديد">الوادي الجديد / New Valley</option>
+                            <option value="مطروح">مطروح / Matrouh</option>
+                            <option value="شمال سيناء">شمال سيناء / North Sinai</option>
+                            <option value="جنوب سيناء">جنوب سيناء / South Sinai</option>
+                        </select>
+                    </div>
+                    <button class="calc-btn" onclick="calculateDistance()">
+                        <span data-lang="ar">🤖 احسب المسافة</span>
+                        <span data-lang="en" style="display:none;">🤖 Calculate Distance</span>
+                    </button>
+                    <div id="result" class="result-box" style="display: none;">
+                        <h3 data-lang="ar">📍 النتيجة</h3>
+                        <h3 data-lang="en" style="display:none;">📍 Result</h3>
+                        <div id="resultContent"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== قسم أخبار جوجل ===== -->
+            <div class="section news-section">
+                <h2 data-lang="ar">📰 آخر أخبار العاصمة الإدارية</h2>
+                <h2 data-lang="en" style="display:none;">📰 Latest New Capital News</h2>
+
+                <div class="news-source-badge">
+                    <i class="fab fa-google"></i>
+                    <span data-lang="ar">المصدر: أخبار جوجل — اضغط على أي خبر لقراءته كاملاً</span>
+                    <span data-lang="en" style="display:none;">Source: Google News — Click any card to read full story</span>
+                </div>
+
+                <div class="news-grid">
+
+                    <!-- خبر 1 -->
+                    <a class="news-card" href="https://news.google.com/search?q=%D8%A7%D9%84%D8%B9%D8%A7%D8%B5%D9%85%D8%A9+%D8%A7%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D9%8A%D8%A9+%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9+%D8%A7%D9%84%D9%88%D8%B2%D8%A7%D8%B1%D8%A7%D8%AA&hl=ar&gl=EG&ceid=EG:ar" target="_blank" rel="noopener">
+                        <div class="news-card-img">🏛️</div>
+                        <div class="news-card-body">
+                            <span class="news-card-cat" data-lang="ar">عمران وتطوير</span>
+                            <span class="news-card-cat" data-lang="en" style="display:none;">Urban Development</span>
+                            <div class="news-card-title" data-lang="ar">انتقال الوزارات إلى العاصمة الإدارية الجديدة</div>
+                            <div class="news-card-title" data-lang="en" style="display:none;">Ministries Relocating to the New Administrative Capital</div>
+                            <div class="news-card-desc" data-lang="ar">تواصل الوزارات والجهات الحكومية انتقالها إلى مقارها الجديدة في العاصمة الإدارية ضمن الخطة الكبرى للدولة.</div>
+                            <div class="news-card-desc" data-lang="en" style="display:none;">Government ministries continue relocating to the New Capital as part of Egypt's master development plan.</div>
+                        </div>
+                        <div class="news-card-footer">
+                            <span>🔍 <span data-lang="ar">أخبار جوجل</span><span data-lang="en" style="display:none;">Google News</span></span>
+                            <span class="news-card-link" data-lang="ar">اقرأ المزيد <i class="fas fa-arrow-left"></i></span>
+                            <span class="news-card-link" data-lang="en" style="display:none;">Read More <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+
+                    <!-- خبر 2 -->
+                    <a class="news-card" href="https://news.google.com/search?q=%D8%A7%D9%84%D8%A8%D8%B1%D8%AC+%D8%A7%D9%84%D8%A3%D9%8A%D9%82%D9%88%D9%86%D9%8A+%D8%A7%D9%84%D8%B9%D8%A7%D8%B5%D9%85%D8%A9+%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9&hl=ar&gl=EG&ceid=EG:ar" target="_blank" rel="noopener">
+                        <div class="news-card-img">🌆</div>
+                        <div class="news-card-body">
+                            <span class="news-card-cat" data-lang="ar">معالم أيقونية</span>
+                            <span class="news-card-cat" data-lang="en" style="display:none;">Iconic Landmarks</span>
+                            <div class="news-card-title" data-lang="ar">البرج الأيقوني .. أطول برج في أفريقيا يكتمل في العاصمة الجديدة</div>
+                            <div class="news-card-title" data-lang="en" style="display:none;">The Iconic Tower — Africa's Tallest Skyscraper Nears Completion</div>
+                            <div class="news-card-desc" data-lang="ar">يتصدر البرج الأيقوني بارتفاع 385 متراً أفق العاصمة الإدارية ويُعدّ رمزاً لمصر الحديثة.</div>
+                            <div class="news-card-desc" data-lang="en" style="display:none;">Standing at 385 meters, the Iconic Tower dominates the skyline and symbolizes modern Egypt.</div>
+                        </div>
+                        <div class="news-card-footer">
+                            <span>🔍 <span data-lang="ar">أخبار جوجل</span><span data-lang="en" style="display:none;">Google News</span></span>
+                            <span class="news-card-link" data-lang="ar">اقرأ المزيد <i class="fas fa-arrow-left"></i></span>
+                            <span class="news-card-link" data-lang="en" style="display:none;">Read More <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+
+                    <!-- خبر 3 -->
+                    <a class="news-card" href="https://news.google.com/search?q=%D9%85%D9%88%D9%86%D9%88%D8%B1%D9%8A%D9%84+%D8%A7%D9%84%D8%B9%D8%A7%D8%B5%D9%85%D8%A9+%D8%A7%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D9%8A%D8%A9&hl=ar&gl=EG&ceid=EG:ar" target="_blank" rel="noopener">
+                        <div class="news-card-img">🚇</div>
+                        <div class="news-card-body">
+                            <span class="news-card-cat" data-lang="ar">مواصلات</span>
+                            <span class="news-card-cat" data-lang="en" style="display:none;">Transportation</span>
+                            <div class="news-card-title" data-lang="ar">مونوريل العاصمة الإدارية يربط القاهرة بالمدينة الجديدة</div>
+                            <div class="news-card-title" data-lang="en" style="display:none;">New Capital Monorail Connecting Cairo to the New City</div>
+                            <div class="news-card-desc" data-lang="ar">يمتد خط المونوريل ليربط العاصمة الإدارية بمدينة نصر والعباسية بأحدث تقنيات النقل العام.</div>
+                            <div class="news-card-desc" data-lang="en" style="display:none;">The monorail line connects the New Capital to Nasr City using the latest public transport technology.</div>
+                        </div>
+                        <div class="news-card-footer">
+                            <span>🔍 <span data-lang="ar">أخبار جوجل</span><span data-lang="en" style="display:none;">Google News</span></span>
+                            <span class="news-card-link" data-lang="ar">اقرأ المزيد <i class="fas fa-arrow-left"></i></span>
+                            <span class="news-card-link" data-lang="en" style="display:none;">Read More <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+
+                    <!-- خبر 4 -->
+                    <a class="news-card" href="https://news.google.com/search?q=%D8%A7%D9%84%D9%86%D9%87%D8%B1+%D8%A7%D9%84%D8%A3%D8%AE%D8%B6%D8%B1+%D8%A7%D9%84%D8%B9%D8%A7%D8%B5%D9%85%D8%A9+%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9&hl=ar&gl=EG&ceid=EG:ar" target="_blank" rel="noopener">
+                        <div class="news-card-img">🌳</div>
+                        <div class="news-card-body">
+                            <span class="news-card-cat" data-lang="ar">بيئة وخضرة</span>
+                            <span class="news-card-cat" data-lang="en" style="display:none;">Environment</span>
+                            <div class="news-card-title" data-lang="ar">النهر الأخضر .. أطول سلسلة حدائق في العالم تُزيّن العاصمة</div>
+                            <div class="news-card-title" data-lang="en" style="display:none;">The Green River — World's Longest Chain of Parks Beautifies the Capital</div>
+                            <div class="news-card-desc" data-lang="ar">يمتد النهر الأخضر على مساحة 35 كيلومتراً ليكون أطول حديقة خضراء متصلة في تاريخ المدن.</div>
+                            <div class="news-card-desc" data-lang="en" style="display:none;">The Green River spans 35 km, becoming the longest continuous urban park in city history.</div>
+                        </div>
+                        <div class="news-card-footer">
+                            <span>🔍 <span data-lang="ar">أخبار جوجل</span><span data-lang="en" style="display:none;">Google News</span></span>
+                            <span class="news-card-link" data-lang="ar">اقرأ المزيد <i class="fas fa-arrow-left"></i></span>
+                            <span class="news-card-link" data-lang="en" style="display:none;">Read More <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+
+                    <!-- خبر 5 -->
+                    <a class="news-card" href="https://news.google.com/search?q=%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D8%A7%D8%AA+%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA+%D8%A7%D9%84%D8%B9%D8%A7%D8%B5%D9%85%D8%A9+%D8%A7%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D9%8A%D8%A9&hl=ar&gl=EG&ceid=EG:ar" target="_blank" rel="noopener">
+                        <div class="news-card-img">💰</div>
+                        <div class="news-card-body">
+                            <span class="news-card-cat" data-lang="ar">استثمار وعقارات</span>
+                            <span class="news-card-cat" data-lang="en" style="display:none;">Investment & Real Estate</span>
+                            <div class="news-card-title" data-lang="ar">ارتفاع متواصل في أسعار العقارات بالعاصمة الإدارية الجديدة</div>
+                            <div class="news-card-title" data-lang="en" style="display:none;">Real Estate Prices Continue Rising in the New Administrative Capital</div>
+                            <div class="news-card-desc" data-lang="ar">تشهد العقارات في العاصمة الإدارية إقبالاً غير مسبوق من المستثمرين المحليين والأجانب.</div>
+                            <div class="news-card-desc" data-lang="en" style="display:none;">Properties in the New Capital see unprecedented demand from local and foreign investors.</div>
+                        </div>
+                        <div class="news-card-footer">
+                            <span>🔍 <span data-lang="ar">أخبار جوجل</span><span data-lang="en" style="display:none;">Google News</span></span>
+                            <span class="news-card-link" data-lang="ar">اقرأ المزيد <i class="fas fa-arrow-left"></i></span>
+                            <span class="news-card-link" data-lang="en" style="display:none;">Read More <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+
+                    <!-- خبر 6 -->
+                    <a class="news-card" href="https://news.google.com/search?q=%D9%85%D8%B3%D8%AC%D8%AF+%D8%A7%D9%84%D9%81%D8%AA%D8%A7%D8%AD+%D8%A7%D9%84%D8%B9%D9%84%D9%8A%D9%85+%D9%83%D8%A7%D8%AA%D8%AF%D8%B1%D8%A7%D8%A6%D9%8A%D8%A9+%D8%A7%D9%84%D8%B9%D8%A7%D8%B5%D9%85%D8%A9&hl=ar&gl=EG&ceid=EG:ar" target="_blank" rel="noopener">
+                        <div class="news-card-img">🕌</div>
+                        <div class="news-card-body">
+                            <span class="news-card-cat" data-lang="ar">دور العبادة</span>
+                            <span class="news-card-cat" data-lang="en" style="display:none;">Houses of Worship</span>
+                            <div class="news-card-title" data-lang="ar">مسجد الفتاح العليم وكاتدرائية ميلاد المسيح.. رمزا الوحدة الوطنية</div>
+                            <div class="news-card-title" data-lang="en" style="display:none;">Al-Fattah Mosque & Christ Cathedral — Symbols of National Unity</div>
+                            <div class="news-card-desc" data-lang="ar">يُجسّد تجاور أكبر مسجد وأكبر كاتدرائية في مصر روح الوحدة والتسامح في قلب العاصمة.</div>
+                            <div class="news-card-desc" data-lang="en" style="display:none;">Egypt's largest mosque and cathedral standing side by side embody unity and tolerance in the capital's heart.</div>
+                        </div>
+                        <div class="news-card-footer">
+                            <span>🔍 <span data-lang="ar">أخبار جوجل</span><span data-lang="en" style="display:none;">Google News</span></span>
+                            <span class="news-card-link" data-lang="ar">اقرأ المزيد <i class="fas fa-arrow-left"></i></span>
+                            <span class="news-card-link" data-lang="en" style="display:none;">Read More <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+            <!-- ===== نهاية قسم الأخبار ===== -->
+
+            <!-- ===== معرض صور العاصمة ===== -->
+            <div class="section gallery-section">
+                <h2 data-lang="ar">🖼️ معرض صور العاصمة الإدارية</h2>
+                <h2 data-lang="en" style="display:none;">🖼️ New Capital Photo Gallery</h2>
+
+                <div class="news-source-badge" style="background: linear-gradient(135deg, #1a3a6b, #c9a227); margin-bottom: 20px;">
+                    <i class="fas fa-images"></i>
+                    <span data-lang="ar">اضغط على أي صورة لترى المزيد على جوجل</span>
+                    <span data-lang="en" style="display:none;">Click any image to explore more on Google</span>
+                </div>
+
+                <div class="gallery-grid">
+
+                    <a class="gallery-card" href="https://www.google.com/search?q=%D8%A7%D9%84%D8%B9%D8%A7%D8%B5%D9%85%D8%A9+%D8%A7%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D9%8A%D8%A9+%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9+%D8%B5%D9%88%D8%B1&tbm=isch" target="_blank" rel="noopener">
+                        <div class="gallery-card-emoji">🏛️</div>
+                        <div class="gallery-card-icon"><i class="fab fa-google"></i> Google</div>
+                        <div class="gallery-card-overlay">
+                            <div class="gallery-card-title" data-lang="ar">العاصمة الإدارية الجديدة</div>
+                            <div class="gallery-card-title" data-lang="en" style="display:none;">New Administrative Capital</div>
+                        </div>
+                    </a>
+
+                    <a class="gallery-card" href="https://www.google.com/search?q=%D8%A7%D9%84%D8%A8%D8%B1%D8%AC+%D8%A7%D9%84%D8%A3%D9%8A%D9%82%D9%88%D9%86%D9%8A+%D8%A7%D9%84%D8%B9%D8%A7%D8%B5%D9%85%D8%A9+%D8%B5%D9%88%D8%B1&tbm=isch" target="_blank" rel="noopener">
+                        <div class="gallery-card-emoji">🌆</div>
+                        <div class="gallery-card-icon"><i class="fab fa-google"></i> Google</div>
+                        <div class="gallery-card-overlay">
+                            <div class="gallery-card-title" data-lang="ar">البرج الأيقوني</div>
+                            <div class="gallery-card-title" data-lang="en" style="display:none;">Iconic Tower</div>
+                        </div>
+                    </a>
+
+                    <a class="gallery-card" href="https://www.google.com/search?q=%D8%A7%D9%84%D9%86%D9%87%D8%B1+%D8%A7%D9%84%D8%A3%D8%AE%D8%B6%D8%B1+%D8%A7%D9%84%D8%B9%D8%A7%D8%B5%D9%85%D8%A9+%D8%A7%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D9%8A%D8%A9+%D8%B5%D9%88%D8%B1&tbm=isch" target="_blank" rel="noopener">
+                        <div class="gallery-card-emoji">🌳</div>
+                        <div class="gallery-card-icon"><i class="fab fa-google"></i> Google</div>
+                        <div class="gallery-card-overlay">
+                            <div class="gallery-card-title" data-lang="ar">النهر الأخضر</div>
+                            <div class="gallery-card-title" data-lang="en" style="display:none;">The Green River</div>
+                        </div>
+                    </a>
+
+                    <a class="gallery-card" href="https://www.google.com/search?q=%D9%85%D8%B3%D8%AC%D8%AF+%D8%A7%D9%84%D9%81%D8%AA%D8%A7%D8%AD+%D8%A7%D9%84%D8%B9%D9%84%D9%8A%D9%85+%D8%A7%D9%84%D8%B9%D8%A7%D8%B5%D9%85%D8%A9+%D8%B5%D9%88%D8%B1&tbm=isch" target="_blank" rel="noopener">
+                        <div class="gallery-card-emoji">🕌</div>
+                        <div class="gallery-card-icon"><i class="fab fa-google"></i> Google</div>
+                        <div class="gallery-card-overlay">
+                            <div class="gallery-card-title" data-lang="ar">مسجد الفتاح العليم</div>
+                            <div class="gallery-card-title" data-lang="en" style="display:none;">Al-Fattah Al-Aleem Mosque</div>
+                        </div>
+                    </a>
+
+                    <a class="gallery-card" href="https://www.google.com/search?q=%D9%83%D8%A7%D8%AA%D8%AF%D8%B1%D8%A7%D8%A6%D9%8A%D8%A9+%D9%85%D9%8A%D9%84%D8%A7%D8%AF+%D8%A7%D9%84%D9%85%D8%B3%D9%8A%D8%AD+%D8%A7%D9%84%D8%B9%D8%A7%D8%B5%D9%85%D8%A9+%D8%B5%D9%88%D8%B1&tbm=isch" target="_blank" rel="noopener">
+                        <div class="gallery-card-emoji">⛪</div>
+                        <div class="gallery-card-icon"><i class="fab fa-google"></i> Google</div>
+                        <div class="gallery-card-overlay">
+                            <div class="gallery-card-title" data-lang="ar">كاتدرائية ميلاد المسيح</div>
+                            <div class="gallery-card-title" data-lang="en" style="display:none;">Nativity of Christ Cathedral</div>
+                        </div>
+                    </a>
+
+                    <a class="gallery-card" href="https://www.google.com/search?q=%D8%A7%D9%84%D8%AD%D9%8A+%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D9%8A+%D8%A7%D9%84%D8%B9%D8%A7%D8%B5%D9%85%D8%A9+%D8%A7%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D9%8A%D8%A9+%D8%B5%D9%88%D8%B1&tbm=isch" target="_blank" rel="noopener">
+                        <div class="gallery-card-emoji">🏢</div>
+                        <div class="gallery-card-icon"><i class="fab fa-google"></i> Google</div>
+                        <div class="gallery-card-overlay">
+                            <div class="gallery-card-title" data-lang="ar">الحي الحكومي</div>
+                            <div class="gallery-card-title" data-lang="en" style="display:none;">Government District</div>
+                        </div>
+                    </a>
+
+                    <a class="gallery-card" href="https://www.google.com/search?q=%D8%AF%D8%A7%D8%B1+%D8%A7%D9%84%D8%A3%D9%88%D8%A8%D8%B1%D8%A7+%D8%A7%D9%84%D8%B9%D8%A7%D8%B5%D9%85%D8%A9+%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9+%D8%B5%D9%88%D8%B1&tbm=isch" target="_blank" rel="noopener">
+                        <div class="gallery-card-emoji">🎭</div>
+                        <div class="gallery-card-icon"><i class="fab fa-google"></i> Google</div>
+                        <div class="gallery-card-overlay">
+                            <div class="gallery-card-title" data-lang="ar">مدينة الثقافة والفنون</div>
+                            <div class="gallery-card-title" data-lang="en" style="display:none;">Culture & Arts City</div>
+                        </div>
+                    </a>
+
+                    <a class="gallery-card" href="https://www.google.com/search?q=%D9%85%D9%88%D9%86%D9%88%D8%B1%D9%8A%D9%84+%D8%A7%D9%84%D8%B9%D8%A7%D8%B5%D9%85%D8%A9+%D8%A7%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D9%8A%D8%A9+%D8%B5%D9%88%D8%B1&tbm=isch" target="_blank" rel="noopener">
+                        <div class="gallery-card-emoji">🚇</div>
+                        <div class="gallery-card-icon"><i class="fab fa-google"></i> Google</div>
+                        <div class="gallery-card-overlay">
+                            <div class="gallery-card-title" data-lang="ar">مونوريل العاصمة</div>
+                            <div class="gallery-card-title" data-lang="en" style="display:none;">Capital Monorail</div>
+                        </div>
+                    </a>
+
+                    <a class="gallery-card" href="https://www.google.com/search?q=%D8%A7%D9%84%D8%AF%D8%A7%D9%88%D9%86+%D8%AA%D8%A7%D9%88%D9%86+%D8%A7%D9%84%D8%B9%D8%A7%D8%B5%D9%85%D8%A9+%D8%A7%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D9%8A%D8%A9+%D8%B5%D9%88%D8%B1&tbm=isch" target="_blank" rel="noopener">
+                        <div class="gallery-card-emoji">🛍️</div>
+                        <div class="gallery-card-icon"><i class="fab fa-google"></i> Google</div>
+                        <div class="gallery-card-overlay">
+                            <div class="gallery-card-title" data-lang="ar">منطقة الداون تاون</div>
+                            <div class="gallery-card-title" data-lang="en" style="display:none;">Downtown Area</div>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+            <!-- ===== نهاية معرض الصور ===== -->
+
+            <!-- ===== دليل الحياة اليومية ===== -->
+            <div class="section daily-guide-section">
+                <h2 data-lang="ar">🏙️ دليل الحياة اليومية في العاصمة</h2>
+                <h2 data-lang="en" style="display:none;">🏙️ Daily Life Guide in the New Capital</h2>
+
+                <!-- التبويبات -->
+                <div class="tabs-bar">
+                    <button class="tab-btn active" onclick="switchTab('edu', this)">
+                        🎓 <span data-lang="ar">التعليم</span><span data-lang="en" style="display:none;">Education</span>
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('health', this)">
+                        🏥 <span data-lang="ar">الصحة</span><span data-lang="en" style="display:none;">Healthcare</span>
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('leisure', this)">
+                        🛍️ <span data-lang="ar">الترفيه والتسوق</span><span data-lang="en" style="display:none;">Leisure & Shopping</span>
+                    </button>
+                </div>
+
+                <!-- ===== تبويب التعليم ===== -->
+                <div class="tab-panel active" id="tab-edu">
+                    <div class="guide-list">
+
+                        <div class="guide-item" onclick="toggleItem(this)">
+                            <div class="guide-item-header">
+                                <div class="guide-item-name">🏛️ <span data-lang="ar">الجامعة الكندية في مصر (CUE)</span><span data-lang="en" style="display:none;">Canadian University in Egypt (CUE)</span></div>
+                                <span class="guide-item-badge" data-lang="ar">كندية</span><span class="guide-item-badge" data-lang="en" style="display:none;">Canadian</span>
+                                <i class="fas fa-chevron-down guide-item-toggle"></i>
+                            </div>
+                            <div class="guide-item-details">
+                                <p class="guide-item-desc" data-lang="ar">تقدم برامج معتمدة دولياً بالتعاون مع جامعات كندية مرموقة. مقرها الجديد في العاصمة الإدارية.</p>
+                                <p class="guide-item-desc" data-lang="en" style="display:none;">Offers internationally accredited programs in partnership with leading Canadian universities. New campus in the New Capital.</p>
+                                <div class="guide-tags">
+                                    <span class="guide-tag" data-lang="ar">هندسة</span><span class="guide-tag" data-lang="en" style="display:none;">Engineering</span>
+                                    <span class="guide-tag" data-lang="ar">إدارة أعمال</span><span class="guide-tag" data-lang="en" style="display:none;">Business</span>
+                                    <span class="guide-tag" data-lang="ar">تكنولوجيا المعلومات</span><span class="guide-tag" data-lang="en" style="display:none;">IT</span>
+                                    <span class="guide-tag" data-lang="ar">علوم</span><span class="guide-tag" data-lang="en" style="display:none;">Sciences</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="guide-item" onclick="toggleItem(this)">
+                            <div class="guide-item-header">
+                                <div class="guide-item-name">🏛️ <span data-lang="ar">الجامعة الألمانية في القاهرة (GUC)</span><span data-lang="en" style="display:none;">German University in Cairo (GUC)</span></div>
+                                <span class="guide-item-badge" data-lang="ar">ألمانية</span><span class="guide-item-badge" data-lang="en" style="display:none;">German</span>
+                                <i class="fas fa-chevron-down guide-item-toggle"></i>
+                            </div>
+                            <div class="guide-item-details">
+                                <p class="guide-item-desc" data-lang="ar">تأسست بالشراكة مع جامعات ألمانية. تتيح التبادل الطلابي مع ألمانيا وشهادات معترف بها أوروبياً.</p>
+                                <p class="guide-item-desc" data-lang="en" style="display:none;">Founded in partnership with German universities. Offers student exchange programs and EU-recognized degrees.</p>
+                                <div class="guide-tags">
+                                    <span class="guide-tag" data-lang="ar">هندسة</span><span class="guide-tag" data-lang="en" style="display:none;">Engineering</span>
+                                    <span class="guide-tag" data-lang="ar">طب أسنان</span><span class="guide-tag" data-lang="en" style="display:none;">Dentistry</span>
+                                    <span class="guide-tag" data-lang="ar">صيدلة</span><span class="guide-tag" data-lang="en" style="display:none;">Pharmacy</span>
+                                    <span class="guide-tag" data-lang="ar">اقتصاد</span><span class="guide-tag" data-lang="en" style="display:none;">Economics</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="guide-item" onclick="toggleItem(this)">
+                            <div class="guide-item-header">
+                                <div class="guide-item-name">🏛️ <span data-lang="ar">جامعة المنصورة الجديدة</span><span data-lang="en" style="display:none;">New Mansoura University</span></div>
+                                <span class="guide-item-badge" data-lang="ar">حكومية</span><span class="guide-item-badge" data-lang="en" style="display:none;">Public</span>
+                                <i class="fas fa-chevron-down guide-item-toggle"></i>
+                            </div>
+                            <div class="guide-item-details">
+                                <p class="guide-item-desc" data-lang="ar">أول جامعة أهلية مصرية تُنشأ في العاصمة الإدارية. تعمل بنظام التعليم الإلكتروني والذكاء الاصطناعي.</p>
+                                <p class="guide-item-desc" data-lang="en" style="display:none;">Egypt's first public university established in the New Capital. Operates with e-learning and AI-integrated systems.</p>
+                                <div class="guide-tags">
+                                    <span class="guide-tag" data-lang="ar">ذكاء اصطناعي</span><span class="guide-tag" data-lang="en" style="display:none;">AI</span>
+                                    <span class="guide-tag" data-lang="ar">بيانات ضخمة</span><span class="guide-tag" data-lang="en" style="display:none;">Big Data</span>
+                                    <span class="guide-tag" data-lang="ar">هندسة حيوية</span><span class="guide-tag" data-lang="en" style="display:none;">Bioengineering</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="guide-item" onclick="toggleItem(this)">
+                            <div class="guide-item-header">
+                                <div class="guide-item-name">🏛️ <span data-lang="ar">الجامعة البريطانية في مصر (BUE)</span><span data-lang="en" style="display:none;">British University in Egypt (BUE)</span></div>
+                                <span class="guide-item-badge" data-lang="ar">بريطانية</span><span class="guide-item-badge" data-lang="en" style="display:none;">British</span>
+                                <i class="fas fa-chevron-down guide-item-toggle"></i>
+                            </div>
+                            <div class="guide-item-details">
+                                <p class="guide-item-desc" data-lang="ar">تقدم درجات علمية بريطانية معتمدة. تتيح للخريجين الحصول على شهادات بريطانية معترف بها عالمياً.</p>
+                                <p class="guide-item-desc" data-lang="en" style="display:none;">Offers accredited British degrees recognized worldwide, giving graduates international career advantages.</p>
+                                <div class="guide-tags">
+                                    <span class="guide-tag" data-lang="ar">قانون</span><span class="guide-tag" data-lang="en" style="display:none;">Law</span>
+                                    <span class="guide-tag" data-lang="ar">هندسة</span><span class="guide-tag" data-lang="en" style="display:none;">Engineering</span>
+                                    <span class="guide-tag" data-lang="ar">إدارة</span><span class="guide-tag" data-lang="en" style="display:none;">Management</span>
+                                    <span class="guide-tag" data-lang="ar">علوم حاسب</span><span class="guide-tag" data-lang="en" style="display:none;">Computer Science</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="guide-item" onclick="toggleItem(this)">
+                            <div class="guide-item-header">
+                                <div class="guide-item-name">🏛️ <span data-lang="ar">أكاديمية الشروق</span><span data-lang="en" style="display:none;">Shorouk Academy</span></div>
+                                <span class="guide-item-badge" data-lang="ar">خاصة</span><span class="guide-item-badge" data-lang="en" style="display:none;">Private</span>
+                                <i class="fas fa-chevron-down guide-item-toggle"></i>
+                            </div>
+                            <div class="guide-item-details">
+                                <p class="guide-item-desc" data-lang="ar">من أقرب الجامعات الخاصة لمنطقة العاصمة الإدارية. تتميز بكليات التجارة والحاسبات والمعلومات.</p>
+                                <p class="guide-item-desc" data-lang="en" style="display:none;">One of the closest private universities to the New Capital, known for commerce and computer science faculties.</p>
+                                <div class="guide-tags">
+                                    <span class="guide-tag" data-lang="ar">تجارة</span><span class="guide-tag" data-lang="en" style="display:none;">Commerce</span>
+                                    <span class="guide-tag" data-lang="ar">حاسبات</span><span class="guide-tag" data-lang="en" style="display:none;">Computing</span>
+                                    <span class="guide-tag" data-lang="ar">لغات</span><span class="guide-tag" data-lang="en" style="display:none;">Languages</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ===== تبويب الصحة ===== -->
+                <div class="tab-panel" id="tab-health">
+                    <div class="guide-list">
+
+                        <div class="guide-item" onclick="toggleItem(this)">
+                            <div class="guide-item-header">
+                                <div class="guide-item-name">🏥 <span data-lang="ar">مستشفى سيدة الشفاء التخصصي</span><span data-lang="en" style="display:none;">Sidet El-Shefa Specialist Hospital</span></div>
+                                <span class="guide-item-badge" data-lang="ar">تخصصي</span><span class="guide-item-badge" data-lang="en" style="display:none;">Specialist</span>
+                                <i class="fas fa-chevron-down guide-item-toggle"></i>
+                            </div>
+                            <div class="guide-item-details">
+                                <p class="guide-item-desc" data-lang="ar">من أبرز المستشفيات الخاصة التي افتُتحت في العاصمة. يضم أحدث أجهزة الأشعة والرنين المغناطيسي.</p>
+                                <p class="guide-item-desc" data-lang="en" style="display:none;">One of the first major private hospitals in the New Capital, equipped with advanced imaging and MRI technology.</p>
+                                <div class="guide-tags">
+                                    <span class="guide-tag" data-lang="ar">قلبية</span><span class="guide-tag" data-lang="en" style="display:none;">Cardiology</span>
+                                    <span class="guide-tag" data-lang="ar">أشعة تشخيصية</span><span class="guide-tag" data-lang="en" style="display:none;">Radiology</span>
+                                    <span class="guide-tag" data-lang="ar">طوارئ</span><span class="guide-tag" data-lang="en" style="display:none;">Emergency</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="guide-item" onclick="toggleItem(this)">
+                            <div class="guide-item-header">
+                                <div class="guide-item-name">🏥 <span data-lang="ar">مستشفى العاصمة الإدارية الحكومي</span><span data-lang="en" style="display:none;">New Capital Government Hospital</span></div>
+                                <span class="guide-item-badge" data-lang="ar">حكومي</span><span class="guide-item-badge" data-lang="en" style="display:none;">Government</span>
+                                <i class="fas fa-chevron-down guide-item-toggle"></i>
+                            </div>
+                            <div class="guide-item-details">
+                                <p class="guide-item-desc" data-lang="ar">المستشفى الحكومي الرئيسي الذي يخدم موظفي الحي الحكومي والسكان. بطاقة استيعابية كبيرة.</p>
+                                <p class="guide-item-desc" data-lang="en" style="display:none;">Main government hospital serving government district employees and residents with large capacity.</p>
+                                <div class="guide-tags">
+                                    <span class="guide-tag" data-lang="ar">عظام</span><span class="guide-tag" data-lang="en" style="display:none;">Orthopedics</span>
+                                    <span class="guide-tag" data-lang="ar">نساء وتوليد</span><span class="guide-tag" data-lang="en" style="display:none;">Obstetrics</span>
+                                    <span class="guide-tag" data-lang="ar">جراحة عامة</span><span class="guide-tag" data-lang="en" style="display:none;">Surgery</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="guide-item" onclick="toggleItem(this)">
+                            <div class="guide-item-header">
+                                <div class="guide-item-name">🦷 <span data-lang="ar">مراكز طب الأسنان المتخصصة</span><span data-lang="en" style="display:none;">Specialized Dental Centers</span></div>
+                                <span class="guide-item-badge" data-lang="ar">أسنان</span><span class="guide-item-badge" data-lang="en" style="display:none;">Dental</span>
+                                <i class="fas fa-chevron-down guide-item-toggle"></i>
+                            </div>
+                            <div class="guide-item-details">
+                                <p class="guide-item-desc" data-lang="ar">عدة مراكز متخصصة لطب الأسنان منتشرة في الأحياء السكنية R3 وR7 والداون تاون.</p>
+                                <p class="guide-item-desc" data-lang="en" style="display:none;">Multiple specialized dental centers spread across residential districts R3, R7 and Downtown area.</p>
+                                <div class="guide-tags">
+                                    <span class="guide-tag" data-lang="ar">تجميل أسنان</span><span class="guide-tag" data-lang="en" style="display:none;">Cosmetic</span>
+                                    <span class="guide-tag" data-lang="ar">تقويم</span><span class="guide-tag" data-lang="en" style="display:none;">Orthodontics</span>
+                                    <span class="guide-tag" data-lang="ar">زراعة</span><span class="guide-tag" data-lang="en" style="display:none;">Implants</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="guide-item" onclick="toggleItem(this)">
+                            <div class="guide-item-header">
+                                <div class="guide-item-name">💊 <span data-lang="ar">الصيدليات وسلاسل الدواء</span><span data-lang="en" style="display:none;">Pharmacies & Drug Chains</span></div>
+                                <span class="guide-item-badge" data-lang="ar">صيدليات</span><span class="guide-item-badge" data-lang="en" style="display:none;">Pharmacy</span>
+                                <i class="fas fa-chevron-down guide-item-toggle"></i>
+                            </div>
+                            <div class="guide-item-details">
+                                <p class="guide-item-desc" data-lang="ar">سلاسل صيدليات كبرى كـ"صيدليات النهضة" و"إيزيس" منتشرة في المولات والأحياء السكنية. بعضها 24 ساعة.</p>
+                                <p class="guide-item-desc" data-lang="en" style="display:none;">Major pharmacy chains like Al-Nahda and Isis are available in malls and residential areas. Some operate 24/7.</p>
+                                <div class="guide-tags">
+                                    <span class="guide-tag" data-lang="ar">24 ساعة</span><span class="guide-tag" data-lang="en" style="display:none;">24/7</span>
+                                    <span class="guide-tag" data-lang="ar">توصيل</span><span class="guide-tag" data-lang="en" style="display:none;">Delivery</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ===== تبويب الترفيه والتسوق ===== -->
+                <div class="tab-panel" id="tab-leisure">
+                    <div class="guide-list">
+
+                        <div class="guide-item" onclick="toggleItem(this)">
+                            <div class="guide-item-header">
+                                <div class="guide-item-name">🛍️ <span data-lang="ar">مول المقصد</span><span data-lang="en" style="display:none;">Al-Maqsad Mall</span></div>
+                                <span class="guide-item-badge" data-lang="ar">تسوق</span><span class="guide-item-badge" data-lang="en" style="display:none;">Shopping</span>
+                                <i class="fas fa-chevron-down guide-item-toggle"></i>
+                            </div>
+                            <div class="guide-item-details">
+                                <p class="guide-item-desc" data-lang="ar">من أبرز مراكز التسوق العاملة حالياً في العاصمة. يضم ماركات عالمية ومطاعم راقية وسينما متعددة الشاشات.</p>
+                                <p class="guide-item-desc" data-lang="en" style="display:none;">One of the most prominent operating malls in the New Capital with international brands, fine dining, and multiplex cinema.</p>
+                                <div class="guide-tags">
+                                    <span class="guide-tag" data-lang="ar">ماركات عالمية</span><span class="guide-tag" data-lang="en" style="display:none;">Int'l Brands</span>
+                                    <span class="guide-tag" data-lang="ar">سينما</span><span class="guide-tag" data-lang="en" style="display:none;">Cinema</span>
+                                    <span class="guide-tag" data-lang="ar">مطاعم</span><span class="guide-tag" data-lang="en" style="display:none;">Restaurants</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="guide-item" onclick="toggleItem(this)">
+                            <div class="guide-item-header">
+                                <div class="guide-item-name">🌳 <span data-lang="ar">النهر الأخضر — الترفيه والرياضة</span><span data-lang="en" style="display:none;">Green River — Recreation & Sports</span></div>
+                                <span class="guide-item-badge" data-lang="ar">طبيعة</span><span class="guide-item-badge" data-lang="en" style="display:none;">Nature</span>
+                                <i class="fas fa-chevron-down guide-item-toggle"></i>
+                            </div>
+                            <div class="guide-item-details">
+                                <p class="guide-item-desc" data-lang="ar">ممتد 35 كم يضم مسارات دراجات، ملاعب رياضية، نوافير مضيئة، وكافيهات مفتوحة. مثالي للعائلات.</p>
+                                <p class="guide-item-desc" data-lang="en" style="display:none;">Spanning 35km with cycling paths, sports courts, illuminated fountains, and open-air cafés. Perfect for families.</p>
+                                <div class="guide-tags">
+                                    <span class="guide-tag" data-lang="ar">دراجات</span><span class="guide-tag" data-lang="en" style="display:none;">Cycling</span>
+                                    <span class="guide-tag" data-lang="ar">جري</span><span class="guide-tag" data-lang="en" style="display:none;">Running</span>
+                                    <span class="guide-tag" data-lang="ar">كافيهات</span><span class="guide-tag" data-lang="en" style="display:none;">Cafés</span>
+                                    <span class="guide-tag" data-lang="ar">نوافير</span><span class="guide-tag" data-lang="en" style="display:none;">Fountains</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="guide-item" onclick="toggleItem(this)">
+                            <div class="guide-item-header">
+                                <div class="guide-item-name">☕ <span data-lang="ar">كافيهات ومطاعم الداون تاون</span><span data-lang="en" style="display:none;">Downtown Cafés & Restaurants</span></div>
+                                <span class="guide-item-badge" data-lang="ar">طعام</span><span class="guide-item-badge" data-lang="en" style="display:none;">Food</span>
+                                <i class="fas fa-chevron-down guide-item-toggle"></i>
+                            </div>
+                            <div class="guide-item-details">
+                                <p class="guide-item-desc" data-lang="ar">منطقة الداون تاون تضم سلاسل عالمية كـ Starbucks وMcDonald's وHard Rock Café، إلى جانب مطاعم مصرية راقية.</p>
+                                <p class="guide-item-desc" data-lang="en" style="display:none;">Downtown hosts global chains like Starbucks, McDonald's, Hard Rock Café, plus fine Egyptian dining options.</p>
+                                <div class="guide-tags">
+                                    <span class="guide-tag">Starbucks</span>
+                                    <span class="guide-tag">McDonald's</span>
+                                    <span class="guide-tag">Hard Rock Café</span>
+                                    <span class="guide-tag" data-lang="ar">مطبخ مصري</span><span class="guide-tag" data-lang="en" style="display:none;">Egyptian Cuisine</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="guide-item" onclick="toggleItem(this)">
+                            <div class="guide-item-header">
+                                <div class="guide-item-name">🎮 <span data-lang="ar">مناطق الألعاب والترفيه للأطفال</span><span data-lang="en" style="display:none;">Kids Entertainment & Play Zones</span></div>
+                                <span class="guide-item-badge" data-lang="ar">أطفال</span><span class="guide-item-badge" data-lang="en" style="display:none;">Kids</span>
+                                <i class="fas fa-chevron-down guide-item-toggle"></i>
+                            </div>
+                            <div class="guide-item-details">
+                                <p class="guide-item-desc" data-lang="ar">مناطق مخصصة للأطفال في المولات والنهر الأخضر، تشمل ملاعب صغيرة وألعاب إلكترونية وفعاليات ترفيهية.</p>
+                                <p class="guide-item-desc" data-lang="en" style="display:none;">Dedicated kids areas in malls and the Green River including playgrounds, arcades, and entertainment events.</p>
+                                <div class="guide-tags">
+                                    <span class="guide-tag" data-lang="ar">ألعاب إلكترونية</span><span class="guide-tag" data-lang="en" style="display:none;">Arcades</span>
+                                    <span class="guide-tag" data-lang="ar">ملاعب</span><span class="guide-tag" data-lang="en" style="display:none;">Playgrounds</span>
+                                    <span class="guide-tag" data-lang="ar">فعاليات</span><span class="guide-tag" data-lang="en" style="display:none;">Events</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="guide-item" onclick="toggleItem(this)">
+                            <div class="guide-item-header">
+                                <div class="guide-item-name">🎭 <span data-lang="ar">دار الأوبرا ومدينة الفنون</span><span data-lang="en" style="display:none;">Opera House & Arts City</span></div>
+                                <span class="guide-item-badge" data-lang="ar">ثقافة</span><span class="guide-item-badge" data-lang="en" style="display:none;">Culture</span>
+                                <i class="fas fa-chevron-down guide-item-toggle"></i>
+                            </div>
+                            <div class="guide-item-details">
+                                <p class="guide-item-desc" data-lang="ar">تستضيف حفلات موسيقية ومسرحيات وعروض باليه ومعارض فنية طوال العام. تذاكر متاحة أونلاين.</p>
+                                <p class="guide-item-desc" data-lang="en" style="display:none;">Hosts concerts, theater, ballet, and art exhibitions year-round. Tickets available online.</p>
+                                <div class="guide-tags">
+                                    <span class="guide-tag" data-lang="ar">أوبرا</span><span class="guide-tag" data-lang="en" style="display:none;">Opera</span>
+                                    <span class="guide-tag" data-lang="ar">مسرح</span><span class="guide-tag" data-lang="en" style="display:none;">Theater</span>
+                                    <span class="guide-tag" data-lang="ar">معارض فنية</span><span class="guide-tag" data-lang="en" style="display:none;">Art Exhibitions</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+            <!-- ===== نهاية دليل الحياة اليومية ===== -->
+
+            <!-- ===== قسم الخريطة التفاعلية ===== -->
+            <div class="section map-section">
+                <h2 data-lang="ar">🗺️ خريطة العاصمة الإدارية الجديدة</h2>
+                <h2 data-lang="en" style="display:none;">🗺️ New Capital Interactive Map</h2>
+
+                <!-- أزرار المعالم -->
+                <div class="map-pins">
+                    <button class="map-pin-btn active" onclick="showPlace('capital', this)" data-lang="ar">🏛️ العاصمة الإدارية</button>
+                    <button class="map-pin-btn active" onclick="showPlace('capital', this)" data-lang="en" style="display:none;">🏛️ New Capital</button>
+
+                    <button class="map-pin-btn" onclick="showPlace('tower', this)" data-lang="ar">🌆 البرج الأيقوني</button>
+                    <button class="map-pin-btn" onclick="showPlace('tower', this)" data-lang="en" style="display:none;">🌆 Iconic Tower</button>
+
+                    <button class="map-pin-btn" onclick="showPlace('mosque', this)" data-lang="ar">🕌 مسجد الفتاح العليم</button>
+                    <button class="map-pin-btn" onclick="showPlace('mosque', this)" data-lang="en" style="display:none;">🕌 Al-Fattah Mosque</button>
+
+                    <button class="map-pin-btn" onclick="showPlace('cathedral', this)" data-lang="ar">⛪ كاتدرائية المسيح</button>
+                    <button class="map-pin-btn" onclick="showPlace('cathedral', this)" data-lang="en" style="display:none;">⛪ Christ Cathedral</button>
+
+                    <button class="map-pin-btn" onclick="showPlace('gov', this)" data-lang="ar">🏢 الحي الحكومي</button>
+                    <button class="map-pin-btn" onclick="showPlace('gov', this)" data-lang="en" style="display:none;">🏢 Government District</button>
+
+                    <button class="map-pin-btn" onclick="showPlace('opera', this)" data-lang="ar">🎭 دار الأوبرا</button>
+                    <button class="map-pin-btn" onclick="showPlace('opera', this)" data-lang="en" style="display:none;">🎭 Opera House</button>
+                </div>
+
+                <!-- الخريطة -->
+                <div class="map-wrapper" style="margin-top: 15px;">
+                    <iframe
+                        id="mapFrame"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d55220.6!2d31.7!3d30.02!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14583d6e56e70aad%3A0x7d00e1a1f10ef7a7!2sNew%20Administrative%20Capital%2C%20Egypt!5e0!3m2!1sen!2seg!4v1700000000000"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+            <!-- ===== نهاية قسم الخريطة ===== -->
+
+        </div>
+
+        <footer>
+            <p data-lang="ar">© 2026 - العاصمة الجديدة  🇪🇬</p>
+            <p data-lang="en" style="display:none;">© 2026 - New Capital of Egypt 🇪🇬</p>
+        </footer>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal1" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 data-lang="ar">🏢 الحي الحكومي</h2>
+                <h2 data-lang="en" style="display:none;">🏢 Government District</h2>
+                <span class="close" onclick="closeModal('modal1')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="info-section">
+                    <h3 data-lang="ar">نبذة عن الحي الحكومي</h3>
+                    <h3 data-lang="en" style="display:none;">About Government District</h3>
+                    <p data-lang="ar">يضم مباني الوزارات ورئاسة مجلس الوزراء ومجلس النواب. يمثل قلب الإدارة الحكومية في مصر.</p>
+                    <p data-lang="en" style="display:none;">Houses ministry buildings, cabinet, and parliament. Heart of Egypt's government administration.</p>
+                </div>
+                <div class="info-section">
+                    <h3 data-lang="ar">المكونات الرئيسية</h3>
+                    <h3 data-lang="en" style="display:none;">Main Components</h3>
+                    <ul>
+                        <li data-lang="ar">مباني الوزارات المختلفة</li>
+                        <li data-lang="en" style="display:none;">Various ministry buildings</li>
+                        <li data-lang="ar">مبنى رئاسة مجلس الوزراء</li>
+                        <li data-lang="en" style="display:none;">Cabinet headquarters</li>
+                        <li data-lang="ar">مبنى مجلس النواب</li>
+                        <li data-lang="en" style="display:none;">Parliament building</li>
+                        <li data-lang="ar">مراكز خدمات حكومية متطورة</li>
+                        <li data-lang="en" style="display:none;">Advanced government service centers</li>
+                    </ul>
+                </div>
+                <div class="video-container">
+                    <video controls>
+                        <source src="الحي الحكومي.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal2" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 data-lang="ar">🌆 البرج الأيقوني</h2>
+                <h2 data-lang="en" style="display:none;">🌆 Iconic Tower</h2>
+                <span class="close" onclick="closeModal('modal2')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="info-section">
+                    <h3 data-lang="ar">نبذة عن البرج</h3>
+                    <h3 data-lang="en" style="display:none;">About the Tower</h3>
+                    <p data-lang="ar">يعد من أطول الأبراج في قارة أفريقيا. يضم البرج مكاتب إدارية وشقق فندقية.</p>
+                    <p data-lang="en" style="display:none;">One of Africa's tallest towers. Houses administrative offices and hotel apartments.</p>
+                </div>
+                <div class="info-section">
+                    <h3 data-lang="ar">المميزات</h3>
+                    <h3 data-lang="en" style="display:none;">Features</h3>
+                    <ul>
+                        <li data-lang="ar">من أطول الأبراج في أفريقيا</li>
+                        <li data-lang="en" style="display:none;">One of Africa's tallest towers</li>
+                        <li data-lang="ar">مكاتب إدارية حديثة</li>
+                        <li data-lang="en" style="display:none;">Modern administrative offices</li>
+                        <li data-lang="ar">شقق فندقية فاخرة</li>
+                        <li data-lang="en" style="display:none;">Luxury hotel apartments</li>
+                    </ul>
+                </div>
+                <div class="video-container">
+                    <video controls>
+                        <source src="البرج الايقوني.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal3" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 data-lang="ar">🌳 النهر الأخضر</h2>
+                <h2 data-lang="en" style="display:none;">🌳 Green River</h2>
+                <span class="close" onclick="closeModal('modal3')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="info-section">
+                    <h3 data-lang="ar">نبذة عن النهر الأخضر</h3>
+                    <h3 data-lang="en" style="display:none;">About Green River</h3>
+                    <p data-lang="ar">يمثل أكبر منطقة خضراء ممتدة داخل مدينة. يستخدم للتنزه وممارسة الرياضة.</p>
+                    <p data-lang="en" style="display:none;">Largest continuous green area in the city for recreation and sports.</p>
+                </div>
+                <div class="video-container">
+                    <video controls>
+                        <source src="النهر الاخضر.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal4" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 data-lang="ar">🕌 مسجد مصر</h2>
+                <h2 data-lang="en" style="display:none;">🕌 Masjid Misr</h2>
+                <span class="close" onclick="closeModal('modal4')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="info-section">
+                    <p data-lang="ar">هو من أكبر المساجد في جمهورية مصر العربية. يضم مركزاً ثقافياً إسلامياً متميزاً.</p>
+                    <p data-lang="en" style="display:none;">One of Egypt's largest mosques with a distinguished Islamic cultural center.</p>
+                </div>
+                <div class="video-container">
+                    <video controls>
+                        <source src="مسجد مصر.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal6" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 data-lang="ar">🎭 مدينة الثقافة والفنون</h2>
+                <h2 data-lang="en" style="display:none;">🎭 Culture & Arts City</h2>
+                <span class="close" onclick="closeModal('modal6')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="info-section">
+                    <p data-lang="ar">تضم دار أوبرا ومسارح ومراكز ثقافية متنوعة.</p>
+                    <p data-lang="en" style="display:none;">Houses opera house, theaters and diverse cultural centers.</p>
+                </div>
+                <div class="video-container">
+                    <video controls>
+                        <source src="مدينة الثقافة والعلوم.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal7" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 data-lang="ar">🛣️ شبكات الطرق والمواصلات</h2>
+                <h2 data-lang="en" style="display:none;">🛣️ Roads & Transportation</h2>
+                <span class="close" onclick="closeModal('modal7')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="info-section">
+                    <p data-lang="ar">تشمل طرقاً ذكية ووسائل نقل حديثة. تربط المدينة بباقي محافظات مصر.</p>
+                    <p data-lang="en" style="display:none;">Smart roads and modern transportation connecting all Egyptian governorates.</p>
+                </div>
+                <div class="video-container">
+                    <video controls>
+                        <source src="فيديو تعريفي لوسائل النقل والمواصلات للوصول إلي العاصمة الإدارية الجديدة من القاهرة الكبري.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="chatbot-toggle" onclick="toggleChatbot()">
+        <i class="fas fa-robot"></i>
+    </button>
+
+    <div class="chatbot-window" id="chatbot">
+        <div class="chatbot-header">
+            <h3 data-lang="ar">🤖 المساعد الذكي</h3>
+            <h3 data-lang="en" style="display:none;">🤖 AI Assistant</h3>
+            <span class="close" onclick="toggleChatbot()" style="font-size:20px;">✕</span>
+        </div>
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="message bot" data-lang="ar">مرحباً! كيف يمكنني مساعدتك؟</div>
+            <div class="message bot" data-lang="en" style="display:none;">Hello! How can I help you?</div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="اكتب سؤالك...">
+            <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = 'ar';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            
+            document.querySelectorAll('[data-lang="ar"]').forEach(el => {
+                el.style.display = currentLang === 'ar' ? '' : 'none';
+            });
+            document.querySelectorAll('[data-lang="en"]').forEach(el => {
+                el.style.display = currentLang === 'en' ? '' : 'none';
+            });
+            
+            document.getElementById('langText').textContent = currentLang === 'ar' ? 'English' : 'العربية';
+            document.getElementById('chatInput').placeholder = currentLang === 'ar' ? 'اكتب سؤالك...' : 'Type your question...';
+        }
+
+        function openModal(id) {
+            document.getElementById(id).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            const video = modal.querySelector('video');
+            const iframe = modal.querySelector('iframe');
+            
+            if (video) {
+                video.pause();
+                video.currentTime = 0;
+            }
+            if (iframe) {
+                const src = iframe.src;
+                iframe.src = '';
+                iframe.src = src;
+            }
+            
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(e) {
+            if (e.target.classList.contains('modal')) {
+                const modal = e.target;
+                const video = modal.querySelector('video');
+                const iframe = modal.querySelector('iframe');
+                
+                if (video) {
+                    video.pause();
+                    video.currentTime = 0;
+                }
+                if (iframe) {
+                    const src = iframe.src;
+                    iframe.src = '';
+                    iframe.src = src;
+                }
+                
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        function createConfetti() {
+            const colors = ['#1a3a6b', '#c9a227', '#f0c94a', '#0d1f3c', '#e8d5a3'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+
+        function animateNumber(element, target) {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 30);
+        }
+
+        function calculateDistance() {
+            const gov = document.getElementById('governorate').value;
+            if (!gov) {
+                alert(currentLang === 'ar' ? '⚠️ اختر المحافظة أولاً' : '⚠️ Select governorate first');
+                return;
+            }
+
+            createConfetti();
+
+            const distances = {
+                'القاهرة': { distance: 45, time: '35-50 min', route: 'Suez Road' },
+                'الجيزة': { distance: 60, time: '50-70 min', route: 'Ring Road' },
+                'الإسكندرية': { distance: 240, time: '3-3.5 hours', route: 'Desert Road' },
+                'الدقهلية': { distance: 160, time: '2-2.5 hours', route: 'Cairo-Mansoura' },
+                'الشرقية': { distance: 120, time: '1.5-2 hours', route: 'Cairo-Zagazig' },
+                'المنوفية': { distance: 100, time: '1.5-2 hours', route: 'Agricultural Road' },
+                'القليوبية': { distance: 50, time: '40-60 min', route: 'Ring Road' },
+                'البحيرة': { distance: 180, time: '2.5-3 hours', route: 'Desert Road' },
+                'الغربية': { distance: 130, time: '2-2.5 hours', route: 'Cairo-Tanta' },
+                'بورسعيد': { distance: 200, time: '2.5-3 hours', route: 'Ismailia-Port Said' },
+                'دمياط': { distance: 220, time: '3-3.5 hours', route: 'Mansoura-Damietta' },
+                'الإسماعيلية': { distance: 130, time: '1.5-2 hours', route: 'Desert Road' },
+                'السويس': { distance: 140, time: '1.5-2 hours', route: 'Suez Road' },
+                'كفر الشيخ': { distance: 150, time: '2-2.5 hours', route: 'Agricultural Road' },
+                'الفيوم': { distance: 140, time: '2-2.5 hours', route: 'Fayoum Road' },
+                'بني سويف': { distance: 180, time: '2.5-3 hours', route: 'Desert Road' },
+                'المنيا': { distance: 280, time: '3.5-4 hours', route: 'Desert Road' },
+                'أسيوط': { distance: 400, time: '5-6 hours', route: 'Desert Road' },
+                'سوهاج': { distance: 500, time: '6-7 hours', route: 'Desert Road' },
+                'قنا': { distance: 600, time: '7-8 hours', route: 'Desert Road' },
+                'أسوان': { distance: 900, time: '10-11 hours', route: 'Desert Road' },
+                'الأقصر': { distance: 650, time: '8-9 hours', route: 'Desert Road' },
+                'البحر الأحمر': { distance: 450, time: '5-6 hours', route: 'Hurghada Road' },
+                'الوادي الجديد': { distance: 700, time: '8-9 hours', route: 'Desert Road' },
+                'مطروح': { distance: 550, time: '6-7 hours', route: 'Alexandria-Matrouh' },
+                'شمال سيناء': { distance: 350, time: '4-5 hours', route: 'Ismailia-Arish' },
+                'جنوب سيناء': { distance: 550, time: '6-7 hours', route: 'Hamdi Tunnel' }
+            };
+
+            setTimeout(() => {
+                const info = distances[gov] || { distance: 100, time: '1-2 hours', route: 'Main Road' };
+                document.getElementById('resultContent').innerHTML = `
+                    <div class="result-item">
+                        <strong>📏 ${currentLang === 'ar' ? 'المسافة:' : 'Distance:'}</strong> <span class="animated-number">${info.distance}</span> km
+                    </div>
+                    <div class="result-item">
+                        <strong>⏱️ ${currentLang === 'ar' ? 'الوقت:' : 'Time:'}</strong> ${info.time}
+                    </div>
+                    <div class="result-item">
+                        <strong>🛣️ ${currentLang === 'ar' ? 'الطريق:' : 'Route:'}</strong> ${info.route}
+                    </div>
+                `;
+                document.getElementById('result').style.display = 'block';
+                
+                const numberElement = document.querySelector('.animated-number');
+                animateNumber(numberElement, info.distance);
+            }, 1000);
+        }
+
+        function toggleChatbot() {
+            const chatbot = document.getElementById('chatbot');
+            chatbot.style.display = chatbot.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            const messagesDiv = document.getElementById('chatMessages');
+            messagesDiv.innerHTML += `<div class="message user">${message}</div>`;
+            input.value = '';
+            
+            setTimeout(() => {
+                const responses = {
+                    'ar': ['شكراً على سؤالك! العاصمة الجديدة مشروع عمراني ضخم.', 'يمكنك زيارة العاصمة في أي وقت.', 'للمزيد، تصفح الموقع.'],
+                    'en': ['Thank you! The New Capital is a huge project.', 'You can visit anytime.', 'Browse the site for more info.']
+                };
+                const response = responses[currentLang][Math.floor(Math.random() * responses[currentLang].length)];
+                messagesDiv.innerHTML += `<div class="message bot">${response}</div>`;
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }, 1000);
+        }
+
+        document.getElementById('chatInput')?.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        const scrollTop = document.getElementById('scrollTop');
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        scrollTop.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+        });
+
+        // ===== خريطة تفاعلية =====
+        const mapPlaces = {
+            capital:  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d55220.6!2d31.7!3d30.02!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14583d6e56e70aad%3A0x7d00e1a1f10ef7a7!2sNew%20Administrative%20Capital%2C%20Egypt!5e0!3m2!1sar!2seg!4v1700000000000",
+            tower:    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3454.5!2d31.742!3d30.021!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14583ca766283a57%3A0xd5f0f9e0d3a1a1e1!2sIconic%20Tower!5e0!3m2!1sar!2seg!4v1700000000001",
+            mosque:   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3454.8!2d31.698!3d30.018!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14583d0b2e4b1111%3A0xaaaa1111bbbb2222!2sAl-Fattah%20Mosque!5e0!3m2!1sar!2seg!4v1700000000002",
+            cathedral:"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3454.8!2d31.699!3d30.017!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14583d0b2e4b2222%3A0xbbbb2222cccc3333!2sCathedral!5e0!3m2!1sar!2seg!4v1700000000003",
+            gov:      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3454.6!2d31.705!3d30.022!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14583d1c3d3d3d3d%3A0xcccc3333dddd4444!2sGovernment%20District!5e0!3m2!1sar!2seg!4v1700000000004",
+            opera:    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3454.7!2d31.715!3d30.019!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14583d2e4e4e4e4e%3A0xdddd4444eeee5555!2sCulture%20City!5e0!3m2!1sar!2seg!4v1700000000005"
+        };
+
+        function showPlace(key, btn) {
+            document.getElementById('mapFrame').src = mapPlaces[key];
+            document.querySelectorAll('.map-pin-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.map-pin-btn').forEach(b => {
+                if (b.getAttribute('onclick') === "showPlace('" + key + "', this)") {
+                    b.classList.add('active');
+                }
+            });
+        }
+
+        // ===== دليل الحياة اليومية — تبويبات + أكورديون =====
+        function switchTab(tabId, btn) {
+            // إخفاء كل التبويبات
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+            // إظهار التبويب المختار
+            document.getElementById('tab-' + tabId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        function toggleItem(el) {
+            // إغلاق باقي العناصر المفتوحة في نفس القائمة
+            const siblings = el.parentElement.querySelectorAll('.guide-item');
+            siblings.forEach(s => {
+                if (s !== el) s.classList.remove('open');
+            });
+            el.classList.toggle('open');
+        }
+    </script>
+</body>
+</html>
